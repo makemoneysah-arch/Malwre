@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire UC Top-Up</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ff4655;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .logo i {
+            color: #ff4655;
+            font-size: 2.5rem;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(to right, #ff4655, #ff8a00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .tagline {
+            color: #a0a0c0;
+            font-size: 1.1rem;
+            margin-top: 5px;
+        }
+        
+        .app-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .user-section, .topup-section, .history-section {
+            background: rgba(30, 30, 46, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid #33335a;
+        }
+        
+        .user-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .topup-section {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .history-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        h2 {
+            color: #ff8a00;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #33335a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2 i {
+            color: #ff4655;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #c0c0e0;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #44446a;
+            background: #1e1e2e;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ff4655;
+        }
+        
+        .user-id-display {
+            background: #252540;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #4dff88;
+            text-align: center;
+            border: 1px dashed #4dff88;
+        }
+        
+        .uc-balance {
+            font-size: 2.5rem;
+            text-align: center;
+            color: #ffd166;
+            margin: 20px 0;
+            text-shadow: 0 0 10px rgba(255, 209, 102, 0.3);
+        }
+        
+        .uc-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .uc-option {
+            background: #252540;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .uc-option:hover {
+            transform: translateY(-5px);
+            background: #2d2d50;
+        }
+        
+        .uc-option.selected {
+            border-color: #ff4655;
+            background: #2d2d50;
+            box-shadow: 0 5px 15px rgba(255, 70, 85, 0.3);
+        }
+        
+        .uc-amount {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffd166;
+        }
+        
+        .uc-price {
+            color: #4dff88;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .payment-method {
+            flex: 1;
+            min-width: 120px;
+            background: #252540;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .payment-method:hover {
+            background: #2d2d50;
+        }
+        
+        .payment-method.selected {
+            border-color: #4dff88;
+            background: #2d2d50;
+        }
+        
+        .payment-method i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #c0c0e0;
+        }
+        
+        .btn {
+            padding: 15px 25px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn-topup {
+            background: linear-gradient(to right, #ff4655, #ff8a00);
+            color: white;
+            width: 100%;
+        }
+        
+        .btn-topup:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(255, 70, 85, 0.4);
+        }
+        
+        .btn-topup:active {
+            transform: translateY(0);
+        }
+        
+        .btn-confirm {
+            background: linear-gradient(to right, #4dff88, #00cc66);
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-cancel {
+            background: linear-gradient(to right, #ff6b6b, #ff4655);
+            color: white;
+            flex: 1;
+        }
+        
+        .history-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .history-item {
+            background: #252540;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ff4655;
+        }
+        
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .history-uc {
+            color: #ffd166;
+            font-weight: bold;
+        }
+        
+        .history-price {
+            color: #4dff88;
+            font-weight: bold;
+        }
+        
+        .history-date {
+            color: #a0a0c0;
+            font-size: 0.9rem;
+        }
+        
+        .history-method {
+            color: #c0c0e0;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .empty-history {
+            text-align: center;
+            color: #a0a0c0;
+            padding: 30px;
+            font-style: italic;
+        }
+        
+        /* Payment Confirmation Popup */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .confirmation-popup {
+            background: linear-gradient(145deg, #1e1e2e, #252540);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 2px solid #ff4655;
+            transform: translateY(30px);
+            transition: transform 0.4s ease;
+        }
+        
+        .popup-overlay.active .confirmation-popup {
+            transform: translateY(0);
+        }
+        
+        .popup-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .popup-icon {
+            font-size: 4rem;
+            color: #ffd166;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .popup-title {
+            font-size: 2rem;
+            color: #ff8a00;
+            margin-bottom: 10px;
+        }
+        
+        .popup-subtitle {
+            color: #a0a0c0;
+            font-size: 1.1rem;
+        }
+        
+        .popup-details {
+            background: rgba(40, 40, 60, 0.7);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #33335a;
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            color: #c0c0e0;
+        }
+        
+        .detail-value {
+            font-weight: bold;
+        }
+        
+        .detail-value.uc {
+            color: #ffd166;
+        }
+        
+        .detail-value.price {
+            color: #4dff88;
+        }
+        
+        .detail-value.method {
+            color: #ff8a00;
+        }
+        
+        .popup-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        /* Processing Animation */
+        .processing-popup {
+            text-align: center;
+        }
+        
+        .processing-icon {
+            font-size: 3.5rem;
+            color: #4dff88;
+            margin-bottom: 20px;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid #33335a;
+            border-top: 5px solid #4dff88;
+            border-radius: 50%;
+            margin: 20px auto;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .processing-text {
+            color: #c0c0e0;
+            font-size: 1.2rem;
+            margin-top: 15px;
+        }
+        
+        /* Success Popup */
+        .success-popup .popup-icon {
+            color: #4dff88;
+        }
+        
+        .success-animation {
+            font-size: 5rem;
+            color: #4dff88;
+            margin: 20px 0;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #252540;
+            border-radius: 10px;
+            padding: 15px 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border-left: 5px solid #4dff88;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+            max-width: 350px;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            border-left-color: #4dff88;
+        }
+        
+        .notification.error {
+            border-left-color: #ff4655;
+        }
+        
+        .notification-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: white;
+        }
+        
+        .notification-message {
+            color: #c0c0e0;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #33335a;
+            color: #a0a0c0;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+            
+            .uc-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .popup-buttons {
+                flex-direction: column;
+            }
+            
+            .confirmation-popup {
+                padding: 20px;
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-fire"></i>
+                <h1>FREE FIRE UC TOP-UP</h1>
+            </div>
+            <p class="tagline">Instant UC recharge • No server required • 100% secure simulation</p>
+        </header>
+        
+        <div class="app-container">
+            <!-- User Section -->
+            <section class="user-section">
+                <h2><i class="fas fa-user"></i> User Information</h2>
+                <div class="form-group">
+                    <label for="player-id">Player ID</label>
+                    <input type="text" id="player-id" placeholder="Enter your Free Fire Player ID">
+                </div>
+                <div class="form-group">
+                    <label for="player-name">Player Name</label>
+                    <input type="text" id="player-name" placeholder="Enter your in-game name">
+                </div>
+                <button id="save-user-btn" class="btn btn-topup">
+                    <i class="fas fa-save"></i> Save User Info
+                </button>
+                
+                <div id="saved-user-info" style="display: none;">
+                    <div class="form-group">
+                        <label>Saved Player</label>
+                        <div class="user-id-display">
+                            <div id="display-player-id"></div>
+                            <div id="display-player-name" style="font-size: 1rem; margin-top: 5px;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Current UC Balance</label>
+                    <div class="uc-balance" id="uc-balance">0 UC</div>
+                </div>
+                
+                <button id="reset-data-btn" class="btn" style="background: #44446a; color: white; margin-top: 20px; width: 100%;">
+                    <i class="fas fa-redo"></i> Reset All Data
+                </button>
+            </section>
+            
+            <!-- Top-Up Section -->
+            <section class="topup-section">
+                <h2><i class="fas fa-shopping-cart"></i> UC Packages</h2>
+                
+                <div class="uc-options" id="uc-options">
+                    <!-- UC options will be generated by JavaScript -->
+                </div>
+                
+                <h2><i class="fas fa-credit-card"></i> Payment Method</h2>
+                <div class="payment-methods" id="payment-methods">
+                    <!-- Payment methods will be generated by JavaScript -->
+                </div>
+                
+                <div class="form-group">
+                    <label for="custom-amount">Custom UC Amount (Optional)</label>
+                    <input type="number" id="custom-amount" placeholder="Enter custom UC amount (max: 10000)">
+                </div>
+                
+                <button id="topup-btn" class="btn btn-topup">
+                    <i class="fas fa-bolt"></i> Process UC Top-Up
+                </button>
+                
+                <div id="transaction-summary" style="margin-top: 25px; padding: 20px; background: #252540; border-radius: 10px; display: none;">
+                    <h3 style="color: #ff8a00; margin-bottom: 15px;">Transaction Summary</h3>
+                    <div id="summary-details"></div>
+                </div>
+            </section>
+            
+            <!-- History Section -->
+            <section class="history-section">
+                <h2><i class="fas fa-history"></i> Top-Up History</h2>
+                <div class="history-list" id="history-list">
+                    <!-- History items will be added by JavaScript -->
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>This is a simulation app for demonstration purposes only. No real UC or money is involved.</p>
+            <p>All data is stored locally in your browser using Local Storage.</p>
+        </footer>
+    </div>
+    
+    <!-- Payment Confirmation Popup -->
+    <div class="popup-overlay" id="confirmation-popup">
+        <div class="confirmation-popup">
+            <div class="popup-header">
+                <div class="popup-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h2 class="popup-title">Confirm Purchase</h2>
+                <p class="popup-subtitle">Please review your transaction details</p>
+            </div>
+            
+            <div class="popup-details">
+                <div class="detail-row">
+                    <span class="detail-label">Player ID:</span>
+                    <span class="detail-value" id="confirm-player-id">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Player Name:</span>
+                    <span class="detail-value" id="confirm-player-name">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">UC Amount:</span>
+                    <span class="detail-value uc" id="confirm-uc-amount">0 UC</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Price:</span>
+                    <span class="detail-value price" id="confirm-price">$0.00</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Payment Method:</span>
+                    <span class="detail-value method" id="confirm-method">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">New Balance:</span>
+                    <span class="detail-value uc" id="confirm-new-balance">0 UC</span>
+                </div>
+            </div>
+            
+            <div class="popup-buttons">
+                <button class="btn btn-cancel" id="cancel-payment-btn">
+                    <i class="fas fa-times"></i> Cancel
+                </button>
+                <button class="btn btn-confirm" id="confirm-payment-btn">
+                    <i class="fas fa-check"></i> Confirm Payment
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Processing Popup -->
+    <div class="popup-overlay" id="processing-popup">
+        <div class="confirmation-popup processing-popup">
+            <div class="popup-header">
+                <div class="processing-icon">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <h2 class="popup-title">Processing Payment</h2>
+                <div class="spinner"></div>
+                <p class="processing-text" id="processing-text">Please wait while we process your payment...</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Popup -->
+    <div class="popup-overlay" id="success-popup">
+        <div class="confirmation-popup success-popup">
+            <div class="popup-header">
+                <div class="success-animation">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 class="popup-title">Payment Successful!</h2>
+                <p class="popup-subtitle">Your UC has been added within 24Hr to your account</p>
+            </div>
+            
+            <div class="popup-details">
+                <div class="detail-row">
+                    <span class="detail-label">Transaction ID:</span>
+                    <span class="detail-value" id="success-transaction-id">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">UC Added:</span>
+                    <span class="detail-value uc" id="success-uc-amount">0 UC</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">New Balance:</span>
+                    <span class="detail-value uc" id="success-new-balance">0 UC</span>
+                </div>
+            </div>
+            
+            <div class="popup-buttons">
+                <button class="btn btn-confirm" id="success-ok-btn" style="width: 100%;">
+                    <i class="fas fa-thumbs-up"></i> Awesome!
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <div class="notification-title" id="notification-title">Success</div>
+        <div class="notification-message" id="notification-message">Your UC top-up was successful!</div>
+    </div>
+
+    <script>
+        // UC Packages data
+        const ucPackages = [
+            { id: 1, uc: 50, price: 0.99 },
+            { id: 2, uc: 100, price: 1.99 },
+            { id: 3, uc: 250, price: 4.99 },
+            { id: 4, uc: 500, price: 9.99 },
+            { id: 5, uc: 1000, price: 19.99 },
+            { id: 6, uc: 2500, price: 49.99 },
+            { id: 7, uc: 5000, price: 99.99 },
+            { id: 8, uc: 10000, price: 199.99 }
+        ];
+        
+        // Payment methods data
+        const paymentMethods = [
+            { id: 'visa', name: 'Visa', icon: 'fa-credit-card' },
+            { id: 'mastercard', name: 'MasterCard', icon: 'fa-credit-card' },
+            { id: 'paypal', name: 'PayPal', icon: 'fa-paypal' },
+            { id: 'googlepay', name: 'Google Pay', icon: 'fa-google' },
+            { id: 'applepay', name: 'Apple Pay', icon: 'fa-apple' },
+            { id: 'cod', name: 'Cash on Delivery', icon: 'fa-money-bill' }
+        ];
+        
+        // State variables
+        let selectedUcPackage = null;
+        let selectedPaymentMethod = null;
+        let currentUcBalance = 0;
+        let playerId = '';
+        let playerName = '';
+        
+        // DOM Elements
+        const ucOptionsContainer = document.getElementById('uc-options');
+        const paymentMethodsContainer = document.getElementById('payment-methods');
+        const historyListContainer = document.getElementById('history-list');
+        const topupBtn = document.getElementById('topup-btn');
+        const saveUserBtn = document.getElementById('save-user-btn');
+        const resetDataBtn = document.getElementById('reset-data-btn');
+        const ucBalanceElement = document.getElementById('uc-balance');
+        const playerIdInput = document.getElementById('player-id');
+        const playerNameInput = document.getElementById('player-name');
+        const customAmountInput = document.getElementById('custom-amount');
+        const savedUserInfo = document.getElementById('saved-user-info');
+        const displayPlayerId = document.getElementById('display-player-id');
+        const displayPlayerName = document.getElementById('display-player-name');
+        const transactionSummary = document.getElementById('transaction-summary');
+        const summaryDetails = document.getElementById('summary-details');
+        const notification = document.getElementById('notification');
+        const notificationTitle = document.getElementById('notification-title');
+        const notificationMessage = document.getElementById('notification-message');
+        
+        // Popup Elements
+        const confirmationPopup = document.getElementById('confirmation-popup');
+        const processingPopup = document.getElementById('processing-popup');
+        const successPopup = document.getElementById('success-popup');
+        const confirmPaymentBtn = document.getElementById('confirm-payment-btn');
+        const cancelPaymentBtn = document.getElementById('cancel-payment-btn');
+        const successOkBtn = document.getElementById('success-ok-btn');
+        
+        // Confirmation popup elements
+        const confirmPlayerId = document.getElementById('confirm-player-id');
+        const confirmPlayerName = document.getElementById('confirm-player-name');
+        const confirmUcAmount = document.getElementById('confirm-uc-amount');
+        const confirmPrice = document.getElementById('confirm-price');
+        const confirmMethod = document.getElementById('confirm-method');
+        const confirmNewBalance = document.getElementById('confirm-new-balance');
+        
+        // Success popup elements
+        const successTransactionId = document.getElementById('success-transaction-id');
+        const successUcAmount = document.getElementById('success-uc-amount');
+        const successNewBalance = document.getElementById('success-new-balance');
+        const processingText = document.getElementById('processing-text');
+        
+        // Initialize the app
+        function initApp() {
+            loadFromLocalStorage();
+            renderUcOptions();
+            renderPaymentMethods();
+            renderHistory();
+            updateUcBalanceDisplay();
+            updateUserInfoDisplay();
+            
+            // Event listeners
+            topupBtn.addEventListener('click', showConfirmationPopup);
+            saveUserBtn.addEventListener('click', saveUserInfo);
+            resetDataBtn.addEventListener('click', resetAllData);
+            customAmountInput.addEventListener('input', handleCustomAmount);
+            confirmPaymentBtn.addEventListener('click', processPayment);
+            cancelPaymentBtn.addEventListener('click', closeConfirmationPopup);
+            successOkBtn.addEventListener('click', closeSuccessPopup);
+            
+            // Close popup when clicking outside
+            document.querySelectorAll('.popup-overlay').forEach(popup => {
+                popup.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        if (this.id === 'confirmation-popup') {
+                            closeConfirmationPopup();
+                        } else if (this.id === 'success-popup') {
+                            closeSuccessPopup();
+                        }
+                    }
+                });
+            });
+        }
+        
+        // Load data from local storage
+        function loadFromLocalStorage() {
+            // Load UC balance
+            const savedBalance = localStorage.getItem('freeFireUcBalance');
+            currentUcBalance = savedBalance ? parseInt(savedBalance) : 0;
+            
+            // Load player info
+            playerId = localStorage.getItem('freeFirePlayerId') || '';
+            playerName = localStorage.getItem('freeFirePlayerName') || '';
+            
+            // Update input fields
+            playerIdInput.value = playerId;
+            playerNameInput.value = playerName;
+            
+            // Load selected package and payment method
+            selectedUcPackage = JSON.parse(localStorage.getItem('selectedUcPackage')) || null;
+            selectedPaymentMethod = localStorage.getItem('selectedPaymentMethod') || null;
+        }
+        
+        // Save data to local storage
+        function saveToLocalStorage() {
+            localStorage.setItem('freeFireUcBalance', currentUcBalance.toString());
+            localStorage.setItem('freeFirePlayerId', playerId);
+            localStorage.setItem('freeFirePlayerName', playerName);
+            
+            if (selectedUcPackage) {
+                localStorage.setItem('selectedUcPackage', JSON.stringify(selectedUcPackage));
+            }
+            
+            if (selectedPaymentMethod) {
+                localStorage.setItem('selectedPaymentMethod', selectedPaymentMethod);
+            }
+        }
+        
+        // Render UC options
+        function renderUcOptions() {
+            ucOptionsContainer.innerHTML = '';
+            
+            ucPackages.forEach(pkg => {
+                const optionElement = document.createElement('div');
+                optionElement.className = `uc-option ${selectedUcPackage && selectedUcPackage.id === pkg.id ? 'selected' : ''}`;
+                optionElement.dataset.id = pkg.id;
+                
+                optionElement.innerHTML = `
+                    <div class="uc-amount">${pkg.uc} UC</div>
+                    <div class="uc-price">$${pkg.price.toFixed(2)}</div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectUcPackage(pkg));
+                ucOptionsContainer.appendChild(optionElement);
+            });
+        }
+        
+        // Render payment methods
+        function renderPaymentMethods() {
+            paymentMethodsContainer.innerHTML = '';
+            
+            paymentMethods.forEach(method => {
+                const methodElement = document.createElement('div');
+                methodElement.className = `payment-method ${selectedPaymentMethod === method.id ? 'selected' : ''}`;
+                methodElement.dataset.id = method.id;
+                
+                methodElement.innerHTML = `
+                    <i class="fab ${method.icon}"></i>
+                    <div>${method.name}</div>
+                `;
+                
+                methodElement.addEventListener('click', () => selectPaymentMethod(method.id));
+                paymentMethodsContainer.appendChild(methodElement);
+            });
+        }
+        
+        // Render transaction history
+        function renderHistory() {
+            const history = JSON.parse(localStorage.getItem('topUpHistory')) || [];
+            
+            if (history.length === 0) {
+                historyListContainer.innerHTML = '<div class="empty-history">No top-up history yet</div>';
+                return;
+            }
+            
+            historyListContainer.innerHTML = '';
+            
+            // Show only the last 10 transactions
+            const recentHistory = history.slice(-10).reverse();
+            
+            recentHistory.forEach(item => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                
+                const date = new Date(item.date);
+                const formattedDate = date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                
+                historyItem.innerHTML = `
+                    <div class="history-header">
+                        <div class="history-uc">${item.uc} UC</div>
+                        <div class="history-price">$${item.price.toFixed(2)}</div>
+                    </div>
+                    <div class="history-date">${formattedDate}</div>
+                    <div class="history-method">Via ${item.method}</div>
+                `;
+                
+                historyListContainer.appendChild(historyItem);
+            });
+        }
+        
+        // Select UC package
+        function selectUcPackage(pkg) {
+            selectedUcPackage = pkg;
+            customAmountInput.value = ''; // Clear custom amount
+            renderUcOptions();
+            updateTransactionSummary();
+        }
+        
+        // Select payment method
+        function selectPaymentMethod(methodId) {
+            selectedPaymentMethod = methodId;
+            renderPaymentMethods();
+            updateTransactionSummary();
+        }
+        
+        // Handle custom amount input
+        function handleCustomAmount() {
+            const customValue = parseInt(customAmountInput.value);
+            
+            if (customValue && customValue > 0) {
+                // Deselect any selected package
+                selectedUcPackage = null;
+                renderUcOptions();
+                
+                // Calculate price (approximate based on standard rates)
+                const calculatedPrice = (customValue * 0.02).toFixed(2);
+                
+                // Create a custom package object
+                selectedUcPackage = {
+                    id: 'custom',
+                    uc: customValue > 10000 ? 10000 : customValue,
+                    price: parseFloat(calculatedPrice)
+                };
+                
+                updateTransactionSummary();
+            } else if (!customValue) {
+                selectedUcPackage = null;
+                transactionSummary.style.display = 'none';
+            }
+        }
+        
+        // Update transaction summary
+        function updateTransactionSummary() {
+            if (selectedUcPackage && selectedPaymentMethod) {
+                transactionSummary.style.display = 'block';
+                
+                const methodName = paymentMethods.find(m => m.id === selectedPaymentMethod)?.name || selectedPaymentMethod;
+                
+                summaryDetails.innerHTML = `
+                    <div style="margin-bottom: 10px;">
+                        <strong>UC Amount:</strong> <span style="color: #ffd166;">${selectedUcPackage.uc} UC</span>
+                    </div>
+                    <div style="margin-bottom: 10px;">
+                        <strong>Price:</strong> <span style="color: #4dff88;">$${selectedUcPackage.price.toFixed(2)}</span>
+                    </div>
+                    <div style="margin-bottom: 10px;">
+                        <strong>Payment Method:</strong> <span style="color: #c0c0e0;">${methodName}</span>
+                    </div>
+                    <div style="margin-bottom: 10px;">
+                        <strong>Player ID:</strong> <span style="color: #c0c0e0;">${playerId || 'Not set'}</span>
+                    </div>
+                `;
+            } else {
+                transactionSummary.style.display = 'none';
+            }
+        }
+        
+        // Show confirmation popup
+        function showConfirmationPopup() {
+            // Validate player info
+            if (!playerId || playerId.trim() === '') {
+                showNotification('Error', 'Please enter your Player ID first', 'error');
+                return;
+            }
+            
+            if (!selectedUcPackage) {
+                showNotification('Error', 'Please select a UC package or enter a custom amount', 'error');
+                return;
+            }
+            
+            if (!selectedPaymentMethod) {
+                showNotification('Error', 'Please select a payment method', 'error');
+                return;
+            }
+            
+            // Update confirmation popup details
+            const methodName = paymentMethods.find(m => m.id === selectedPaymentMethod)?.name || selectedPaymentMethod;
+            const newBalance = currentUcBalance + selectedUcPackage.uc;
+            
+            confirmPlayerId.textContent = playerId;
+            confirmPlayerName.textContent = playerName || 'Unknown Player';
+            confirmUcAmount.textContent = `${selectedUcPackage.uc} UC`;
+            confirmPrice.textContent = `$${selectedUcPackage.price.toFixed(2)}`;
+            confirmMethod.textContent = methodName;
+            confirmNewBalance.textContent = `${newBalance} UC`;
+            
+            // Show the confirmation popup
+            confirmationPopup.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+        
+        // Close confirmation popup
+        function closeConfirmationPopup() {
+            confirmationPopup.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Re-enable scrolling
+        }
+        
+        // Process payment after confirmation
+        function processPayment() {
+            closeConfirmationPopup();
+            
+            // Show processing popup
+            processingPopup.classList.add('active');
+            
+            // Simulate payment processing delay
+            const processingMessages = [
+                "Processing payment...",
+                "Verifying transaction...",
+                "Adding UC to your account...",
+                "Almost done..."
+            ];
+            
+            let messageIndex = 0;
+            const messageInterval = setInterval(() => {
+                processingText.textContent = processingMessages[messageIndex];
+                messageIndex = (messageIndex + 1) % processingMessages.length;
+            }, 1500);
+            
+            // Simulate network delay
+            setTimeout(() => {
+                clearInterval(messageInterval);
+                processingPopup.classList.remove('active');
+                
+                // Complete the transaction
+                completeTransaction();
+            }, 3000);
+        }
+        
+        // Complete the transaction
+        function completeTransaction() {
+            // Add UC to balance
+            currentUcBalance += selectedUcPackage.uc;
+            
+            // Generate transaction ID
+            const transactionId = 'TX' + Date.now() + Math.floor(Math.random() * 1000);
+            
+            // Save transaction to history
+            const transaction = {
+                id: transactionId,
+                date: new Date().toISOString(),
+                uc: selectedUcPackage.uc,
+                price: selectedUcPackage.price,
+                method: paymentMethods.find(m => m.id === selectedPaymentMethod)?.name || selectedPaymentMethod,
+                playerId: playerId
+            };
+            
+            let history = JSON.parse(localStorage.getItem('topUpHistory')) || [];
+            history.push(transaction);
+            localStorage.setItem('topUpHistory', JSON.stringify(history));
+            
+            // Save updated balance
+            saveToLocalStorage();
+            
+            // Update success popup
+            successTransactionId.textContent = transactionId;
+            successUcAmount.textContent = `${selectedUcPackage.uc} UC`;
+            successNewBalance.textContent = `${currentUcBalance} UC`;
+            
+            // Show success popup
+            setTimeout(() => {
+                successPopup.classList.add('active');
+            }, 300);
+            
+            // Update UI
+            updateUcBalanceDisplay();
+            renderHistory();
+            
+            // Reset selection
+            selectedUcPackage = null;
+            selectedPaymentMethod = null;
+            customAmountInput.value = '';
+            renderUcOptions();
+            renderPaymentMethods();
+            transactionSummary.style.display = 'none';
+        }
+        
+        // Close success popup
+        function closeSuccessPopup() {
+            successPopup.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Re-enable scrolling
+        }
+        
+        // Save user info
+        function saveUserInfo() {
+            const idValue = playerIdInput.value.trim();
+            const nameValue = playerNameInput.value.trim();
+            
+            if (!idValue) {
+                showNotification('Error', 'Please enter your Player ID', 'error');
+                return;
+            }
+            
+            playerId = idValue;
+            playerName = nameValue || 'Unknown Player';
+            
+            saveToLocalStorage();
+            updateUserInfoDisplay();
+            
+            showNotification('Saved', 'Player information saved successfully', 'success');
+        }
+        
+        // Update user info display
+        function updateUserInfoDisplay() {
+            if (playerId) {
+                savedUserInfo.style.display = 'block';
+                displayPlayerId.textContent = `ID: ${playerId}`;
+                displayPlayerName.textContent = `Name: ${playerName}`;
+            } else {
+                savedUserInfo.style.display = 'none';
+            }
+        }
+        
+        // Update UC balance display
+        function updateUcBalanceDisplay() {
+            ucBalanceElement.textContent = `${currentUcBalance} UC`;
+        }
+        
+        // Reset all data
+        function resetAllData() {
+            // Show confirmation for reset
+            if (confirm('Are you sure you want to reset all data? This will clear your UC balance, history, and player info.')) {
+                localStorage.clear();
+                currentUcBalance = 0;
+                playerId = '';
+                playerName = '';
+                selectedUcPackage = null;
+                selectedPaymentMethod = null;
+                
+                playerIdInput.value = '';
+                playerNameInput.value = '';
+                customAmountInput.value = '';
+                
+                updateUcBalanceDisplay();
+                updateUserInfoDisplay();
+                renderUcOptions();
+                renderPaymentMethods();
+                renderHistory();
+                transactionSummary.style.display = 'none';
+                
+                // Close any open popups
+                closeConfirmationPopup();
+                closeSuccessPopup();
+                processingPopup.classList.remove('active');
+                
+                showNotification('Reset Complete', 'All data has been reset', 'success');
+            }
+        }
+        
+        // Show notification
+        function showNotification(title, message, type = 'success') {
+            notificationTitle.textContent = title;
+            notificationMessage.textContent = message;
+            
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+        
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
